@@ -1,0 +1,75 @@
+.star-rating {
+  display: inline-flex;
+  gap: 2px;
+}
+
+.star {
+  position: relative;
+  display: inline-block;
+  line-height: 1;
+  transition: transform 0.2s ease;
+}
+
+.star-bg {
+  color: #3a3a3a;
+}
+
+.star-fill {
+  position: absolute;
+  left: 0;
+  top: 0;
+  color: var(--color-gold);
+  overflow: hidden;
+  white-space: nowrap;
+  pointer-events: none;
+}
+
+.star--empty .star-fill {
+  width: 0;
+}
+
+.star--half .star-fill {
+  width: 50%;
+}
+
+.star--full .star-fill {
+  width: 100%;
+}
+
+.star-zone {
+  position: absolute;
+  top: 0;
+  height: 100%;
+  width: 50%;
+  cursor: pointer;
+  z-index: 1;
+}
+
+.star-zone--left {
+  left: 0;
+}
+
+.star-zone--right {
+  right: 0;
+}
+
+.star--readonly {
+  cursor: default;
+}
+
+.star:not(.star--readonly):hover {
+  transform: scale(1.2);
+}
+
+/* Sizes */
+.star-rating--small .star {
+  font-size: 1rem;
+}
+
+.star-rating--medium .star {
+  font-size: 1.5rem;
+}
+
+.star-rating--large .star {
+  font-size: 2rem;
+}

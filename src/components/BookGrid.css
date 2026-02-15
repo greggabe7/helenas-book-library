@@ -1,0 +1,15 @@
+.book-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1.5rem;
+  justify-content: center;
+  padding-bottom: 2rem;
+}
+
+.empty-message {
+  text-align: center;
+  margin-top: 4rem;
+  font-size: 1.2rem;
+  color: var(--color-text-light);
+  font-style: italic;
+}

@@ -1,0 +1,36 @@
+.theme-picker {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+}
+
+.theme-picker-label {
+  font-size: 0.8rem;
+  color: var(--color-text-light);
+  white-space: nowrap;
+}
+
+.theme-swatches {
+  display: flex;
+  gap: 0.4rem;
+}
+
+.theme-swatch {
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  border: 2px solid #444;
+  cursor: pointer;
+  transition: border-color 0.2s, transform 0.15s;
+  padding: 0;
+}
+
+.theme-swatch:hover {
+  border-color: var(--color-turquoise);
+  transform: scale(1.15);
+}
+
+.theme-swatch--active {
+  border-color: var(--color-turquoise);
+  box-shadow: 0 0 8px rgba(64, 224, 208, 0.4);
+}

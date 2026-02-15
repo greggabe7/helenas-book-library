@@ -1,0 +1,88 @@
+.filter-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+
+.filter-buttons {
+  display: flex;
+  gap: 0.4rem;
+  flex-wrap: wrap;
+}
+
+.filter-btn {
+  padding: 0.4rem 0.85rem;
+  border: 1.5px solid #444;
+  border-radius: 20px;
+  background: var(--color-bg-light);
+  color: var(--color-text);
+  font-family: var(--font-body);
+  font-size: 0.85rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  display: flex;
+  align-items: center;
+  gap: 0.3rem;
+}
+
+.filter-btn:hover {
+  border-color: var(--color-turquoise);
+  background: #333;
+}
+
+.filter-btn--active {
+  background: var(--color-turquoise-dark);
+  color: #0d0d0d;
+  border-color: var(--color-turquoise-dark);
+}
+
+.filter-btn--active:hover {
+  background: var(--color-turquoise);
+  border-color: var(--color-turquoise);
+}
+
+.filter-star {
+  color: var(--color-gold);
+  font-size: 0.9rem;
+}
+
+.filter-btn--active .filter-star {
+  color: #0d0d0d;
+}
+
+.filter-series-select {
+  padding: 0.4rem 0.75rem;
+  border: 1.5px solid #444;
+  border-radius: 20px;
+  background: var(--color-bg-light);
+  color: var(--color-text);
+  font-family: var(--font-body);
+  font-size: 0.85rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.filter-series-select:hover {
+  border-color: var(--color-turquoise);
+}
+
+.filter-series-select:focus {
+  outline: none;
+  border-color: var(--color-turquoise);
+  box-shadow: 0 0 0 3px rgba(64, 224, 208, 0.15);
+}
+
+.filter-series-select option {
+  background: #1a1a1a;
+  color: var(--color-text);
+}
+
+.filter-count {
+  font-size: 0.9rem;
+  color: var(--color-text-light);
+  white-space: nowrap;
+}

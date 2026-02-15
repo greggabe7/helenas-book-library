@@ -1,0 +1,85 @@
+.context-menu-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 200;
+}
+
+.context-menu {
+  position: fixed;
+  z-index: 201;
+  background: var(--color-card-bg-light);
+  border: 1px solid #444;
+  border-radius: 10px;
+  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.4);
+  padding: 0.5rem;
+  min-width: 180px;
+  animation: menuPop 0.15s ease;
+}
+
+@keyframes menuPop {
+  from { transform: scale(0.95); opacity: 0; }
+  to { transform: scale(1); opacity: 1; }
+}
+
+.context-menu-item {
+  width: 100%;
+  padding: 0.6rem 0.75rem;
+  background: none;
+  border: none;
+  border-radius: 6px;
+  font-family: var(--font-body);
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--color-turquoise);
+  cursor: pointer;
+  text-align: left;
+}
+
+.context-menu-item:hover {
+  background: rgba(64, 224, 208, 0.1);
+}
+
+.context-menu-input {
+  display: flex;
+  gap: 0.4rem;
+  padding: 0.25rem;
+}
+
+.context-menu-input input {
+  flex: 1;
+  padding: 0.45rem 0.6rem;
+  border: 1.5px solid #444;
+  border-radius: 6px;
+  font-family: var(--font-body);
+  font-size: 0.85rem;
+  min-width: 0;
+  background: #1a1a1a;
+  color: var(--color-text);
+}
+
+.context-menu-input input:focus {
+  outline: none;
+  border-color: var(--color-turquoise);
+}
+
+.context-menu-add {
+  padding: 0.45rem 0.7rem;
+  background: var(--color-turquoise-dark);
+  color: #0d0d0d;
+  border: none;
+  border-radius: 6px;
+  font-family: var(--font-body);
+  font-size: 0.85rem;
+  font-weight: 600;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.context-menu-add:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+.context-menu-add:hover:not(:disabled) {
+  background: var(--color-turquoise);
+}

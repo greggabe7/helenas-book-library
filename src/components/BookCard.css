@@ -1,0 +1,219 @@
+/* Overlay behind flipped card */
+.book-card-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.6);
+  z-index: 90;
+  animation: fadeIn 0.3s ease;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+/* Card wrapper handles the 3D flip space */
+.book-card-wrapper {
+  perspective: 1200px;
+  width: 260px;
+  height: 380px;
+  transition: width 0.5s ease, height 0.5s ease, z-index 0s;
+  z-index: 1;
+}
+
+.book-card-wrapper--flipped {
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: min(800px, 95vw);
+  height: min(850px, 92vh);
+  z-index: 95;
+}
+
+.book-card {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  transition: transform 0.6s ease;
+  transform-style: preserve-3d;
+}
+
+.book-card-wrapper--flipped .book-card {
+  transform: rotateY(180deg);
+}
+
+/* Both faces */
+.book-card-front,
+.book-card-back {
+  position: absolute;
+  inset: 0;
+  backface-visibility: hidden;
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 4px 16px var(--color-shadow);
+}
+
+/* Front */
+.book-card-front {
+  background: var(--color-card-bg);
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  transition: box-shadow 0.2s ease, transform 0.2s ease;
+  border: 2px solid var(--color-turquoise-dark);
+}
+
+.book-card-front:hover {
+  box-shadow: 0 8px 24px rgba(64, 224, 208, 0.2);
+  transform: translateY(-3px);
+  border-color: var(--color-turquoise);
+}
+
+.book-card-cover {
+  width: 100%;
+  height: 250px;
+  overflow: hidden;
+  background: #1a1a1a;
+}
+
+.book-card-cover img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.book-card-no-cover {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(135deg, #1a3a3a, #0d2020);
+}
+
+.no-cover-icon {
+  font-size: 3.5rem;
+  opacity: 0.7;
+}
+
+.book-card-info {
+  padding: 0.75rem;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+}
+
+.book-card-field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.1rem;
+}
+
+.book-card-field-label {
+  font-size: 0.65rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--color-turquoise);
+}
+
+.book-card-field-value {
+  font-size: 0.9rem;
+  color: var(--color-text);
+  line-height: 1.3;
+}
+
+/* Back */
+.book-card-back {
+  background: var(--color-card-bg);
+  transform: rotateY(180deg);
+  display: flex;
+  flex-direction: column;
+  border: 2px solid var(--color-turquoise-dark);
+  position: relative;
+}
+
+.book-card-wrapper--flipped .book-card-back {
+  box-shadow: 0 16px 48px rgba(0, 0, 0, 0.5);
+}
+
+.book-card-close-btn {
+  position: absolute;
+  top: 0.5rem;
+  right: 0.5rem;
+  background: none;
+  border: none;
+  font-size: 1.8rem;
+  color: var(--color-text-light);
+  cursor: pointer;
+  line-height: 1;
+  padding: 0.25rem;
+  border-radius: 4px;
+  z-index: 2;
+}
+
+.book-card-close-btn:hover {
+  color: var(--color-text);
+  background: rgba(255, 255, 255, 0.05);
+}
+
+.book-card-delete-btn {
+  margin: 0 1.25rem 0.5rem;
+  padding: 0.4rem;
+  background: none;
+  border: 1px solid rgba(224, 85, 85, 0.2);
+  border-radius: 6px;
+  color: var(--color-deep-red);
+  font-family: var(--font-body);
+  font-size: 0.8rem;
+  cursor: pointer;
+  opacity: 0.6;
+  transition: opacity 0.2s, background 0.2s;
+  flex-shrink: 0;
+}
+
+.book-card-delete-btn:hover {
+  opacity: 1;
+  background: rgba(224, 85, 85, 0.08);
+}
+
+.book-card-field-edit {
+  width: 100%;
+  padding: 0.15rem 0.3rem;
+  border: 1.5px solid var(--color-turquoise);
+  border-radius: 4px;
+  font-family: var(--font-body);
+  font-size: 0.85rem;
+  background: #1a1a1a;
+  color: var(--color-text);
+  box-sizing: border-box;
+}
+
+.book-card-field-edit:focus {
+  outline: none;
+  box-shadow: 0 0 0 2px rgba(64, 224, 208, 0.2);
+}
+
+.book-card-field-value--editable:hover {
+  background: rgba(64, 224, 208, 0.08);
+  border-radius: 3px;
+  cursor: text;
+}
+
+/* Entry animation for new cards */
+@keyframes cardEnter {
+  from {
+    opacity: 0;
+    transform: translateY(20px) scale(0.95);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.book-card-wrapper {
+  animation: cardEnter 0.4s ease;
+}
